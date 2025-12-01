@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="#">{{ product.category }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="{{ product.image_url }}" class="card-img-top p-4" alt="{{ product.name }}" style="background: white; object-fit: contain; height: 400px;">
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="ps-lg-4">
+                <h2 class="fw-bold text-dark">{{ product.name }}</h2>
+                
+                <div class="mb-3">
+                    <span class="text-warning">
+                        <i class="bi bi-star-fill"></i> {{ product.owner_rating }} 
+                    </span>
+                    <span class="text-muted border-end pe-2 me-2">({{ product.review_count }} đánh giá)</span>
+                    <span class="badge bg-success bg-opacity-10 text-success border border-success px-3">{{ product.condition }}</span>
+                </div>
+
+                <h3 class="text-success fw-bold mb-4">
+                    {{ "{:,.0f}".format(product.price_per_day) }}đ <span class="fs-6 text-muted fw-normal">/ ngày</span>
+                </h3>
+
+                <div class="d-flex align-items-center mb-4 p-3 bg-white rounded shadow-sm border">
+                    <div class="bg-secondary rounded-circle text-white d-flex justify-content-center align-items-center me-3" style="width: 50px; height: 50px; font-size: 20px;">
+                        {{ product.owner_name[0] }}
+                    </div>
+                    <div>
+                        <div class="fw-bold">Chủ sở hữu: {{ product.owner_name }}</div>
+                        <div class="small text-muted">Phản hồi chat: Rất nhanh (trong 1h)</div>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm ms-auto"><i class="bi bi-chat-dots"></i> Chat ngay</button>
+                </div>
+
+                <div class="card bg-light border-0 p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check"></i> Đặt lịch thuê</h5>
+                    <form method="POST" action="">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="small fw-bold">Ngày nhận</label>
+                                <input type="date" id="startDate" name="start_date" class="form-control" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold">Ngày trả</label>
+                                <input type="date" id="endDate" name="end_date" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center border-top border-bottom py-3 mb-3">
+                            <span class="fw-bold text-muted">Tổng tạm tính:</span>
+                            <span class="fs-4 fw-bold text-danger" id="totalPrice">0đ</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 btn-lg fw-bold shadow-sm">
+                            GỬI YÊU CẦU THUÊ
+                        </button>
+                        <small class="d-block text-center text-muted mt-2 fst-italic">*Bạn chưa phải thanh toán ngay</small>
+                    </form>
+                </div>
+
+                <div class="mt-5">
+                    <h5 class="fw-bold border-bottom pb-2">Mô tả sản phẩm</h5>
+                    <p class="text-muted">{{ product.description }}</p>
+                    <ul class="text-muted small">
+                        <li>Bảo hành trách nhiệm 1 đổi 1 nếu lỗi.</li>
+                        <li>Hỗ trợ hướng dẫn sử dụng cơ bản.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h4 class="fw-bold mb-4">Đánh giá từ sinh viên đã thuê</h4>
+            {% for review in reviews %}
+            <div class="d-flex mb-3 border-bottom pb-3">
+                <div class="flex-shrink-0">
+                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="bi bi-person text-secondary"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0 fw-bold">{{ review.user }} <span class="text-warning small ms-2">{{ '★' * review.rating }}</span></h6>
+                    <small class="text-muted d-block mb-1">{{ review.date }}</small>
+                    <p class="mb-0 small">{{ review.content }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <h4 class="fw-bold mb-3">Có thể bạn cần thêm</h4>
+        {% for rel in related_products %}
+        <div class="col-md-3 col-6 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ rel.image_url }}" class="card-img-top p-3" alt="{{ rel.name }}" style="height: 150px; object-fit: contain;">
+                <div class="card-body p-2 text-center">
+                    <h6 class="card-title text-truncate small fw-bold"><a href="{{ url_for('product_detail', product_id=rel.id) }}" class="text-decoration-none text-dark">{{ rel.name }}</a></h6>
+                    <div class="text-success small fw-bold">{{ "{:,.0f}".format(rel.price_per_day) }}đ</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+    const pricePerDay = parseFloat("{{ product.price_per_day }}");
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    function calculateTotal() {
+        const start = new Date(startDateInput.value);
+        const end = new Date(endDateInput.value);
+
+        if (start && end && end >= start) {
+            // Tính khoảng cách ngày
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // +1 vì tính cả ngày bắt đầu
+            
+            const total = diffDays * pricePerDay;
+            // Format tiền tệ kiểu VN (VD: 100.000đ)
+            totalPriceEl.textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(total);
+        } else {
+            totalPriceEl.textContent = "0đ";
+        }
+    }
+
+    startDateInput.addEventListener('change', calculateTotal);
+    endDateInput.addEventListener('change', calculateTotal);
+</script>
+
+{% endblock %}

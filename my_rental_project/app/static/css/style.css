@@ -1,0 +1,28 @@
+:root {
+    --primary-green: #28a745; /* Xanh lá */
+    --accent-yellow: #ffc107; /* Vàng */
+    --text-dark: #333;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+
+.navbar { background-color: var(--primary-green) !important; }
+.btn-primary { background-color: var(--primary-green); border: none; }
+.btn-warning { background-color: var(--accent-yellow); color: #fff; }
+
+.section-title {
+    border-left: 5px solid var(--accent-yellow);
+    padding-left: 10px;
+    margin: 30px 0 20px;
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+.card-product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    border: 1px solid var(--primary-green);
+}
+
+.price-tag { color: var(--primary-green); font-weight: bold; font-size: 1.1rem; }

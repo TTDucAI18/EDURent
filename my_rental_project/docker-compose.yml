@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Map thư mục code vào trong container để sửa code là web cập nhật luôn (Hot Reload)
+      - ./app:/app/app
+      - ./instance:/app/instance
+    environment:
+      - FLASK_APP=app/main.py
+      - FLASK_DEBUG=1  # Chế độ debug để hiện lỗi chi tiết
+    restart: always
